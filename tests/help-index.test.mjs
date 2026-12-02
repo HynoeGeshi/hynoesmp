@@ -12,6 +12,8 @@ test('Enderium directions and donations are answered by the public help index', 
   for (const [question, facts] of [
     ['How do I donate to the Enderium Observatory?', ['review and confirm', 'X −2260, Y 74, Z −3015']],
     ['Where is the Enderium Observatory plinth?', ['X −2260, Y 74, Z −3015']],
+    ['How do I walk from the Christmas market tree to the Enderium Observatory?', ['turn left up the long, lit staircase', 'lake on your right']],
+    ['Which way do I take to the Observatory plinth from Base?', ['broad west entrance', 'turn left up the long, lit staircase']],
     ['How do I unlock full Enderium armor?', ['End gateway', 'X 96, Y 75, Z 0']],
     ['Where is the End gateway for Enderium armor?', ['X 96, Y 75, Z 0']],
   ]) {

@@ -1,0 +1,48 @@
+.observatory-stages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem 0.75rem;
+  max-width: 56rem;
+  margin: 1.25rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.observatory-stages li {
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.observatory-stages li > span,
+.observatory-stages li > strong {
+  display: block;
+}
+
+.observatory-stages li > span {
+  margin-top: 0.45em;
+}
+
+.observatory-stage-art {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 440 / 356;
+  background: #192f46;
+}
+
+/* Four views share one image. Native captions below remain legible as the tiles resize. */
+.observatory-stage-art img {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: auto;
+  max-width: none;
+}
+
+.observatory-stages li:nth-child(even) img { left: -100%; }
+.observatory-stages li:nth-child(n + 3) img { transform: translateY(-50%); }
+
+@media (max-width: 48rem) {
+  .observatory-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
