@@ -7,6 +7,20 @@ import { answerAskHynoe } from '../supabase/functions/_shared/ask-hynoe-engine.m
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
+test('Enderium directions and donations are answered by the public help index', async () => {
+  const { chunks } = await buildHelpIndex({ rootDir });
+  for (const [question, facts] of [
+    ['How do I donate to the Enderium Observatory?', ['review and confirm', 'X −2260, Y 74, Z −3015']],
+    ['Where is the Enderium Observatory plinth?', ['X −2260, Y 74, Z −3015']],
+    ['How do I unlock full Enderium armor?', ['End gateway', 'X 96, Y 75, Z 0']],
+    ['Where is the End gateway for Enderium armor?', ['X 96, Y 75, Z 0']],
+  ]) {
+    const result = await answerAskHynoe({ question, pagePath: '/progression.html', chunks });
+    for (const fact of facts) assert.ok(result.answer.includes(fact), question);
+    assert.ok(result.sources.some(({ url }) => url === '/progression.html'), question);
+  }
+});
+
 test('Christmas visitors find the spawn ride and the right-click target for each landmark', async () => {
   const { chunks } = await buildHelpIndex({ rootDir });
   for (const [question, instruction] of [
