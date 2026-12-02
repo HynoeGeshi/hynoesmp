@@ -7,6 +7,20 @@ import { answerAskHynoe } from '../supabase/functions/_shared/ask-hynoe-engine.m
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
+test('Christmas visitors find the spawn ride and the right-click target for each landmark', async () => {
+  const { chunks } = await buildHelpIndex({ rootDir });
+  for (const [question, instruction] of [
+    ['How do I ride to the market from spawn?', /Ride to market.*five seconds/s],
+    ['How do I start the green train at Parcel Railway?', /right-click the green train/i],
+    ['How do I use Snowglass Skaters?', /right-click the ice exhibit to start the skating duet/i],
+    ['What does Nutcracker Lookout do?', /right-click the red-coated sentry.*raise its staff/i],
+  ]) {
+    const result = await answerAskHynoe({ question, pagePath: '/start.html', chunks });
+    assert.match(result.answer, instruction, question);
+    assert.ok(result.sources.some(({ url }) => url === '/start.html'), question);
+  }
+});
+
 test('Thanksgiving quest and reward questions retrieve the complete requirement or benefit', async () => {
   const { chunks } = await buildHelpIndex({ rootDir });
   for (const [question, fact] of [

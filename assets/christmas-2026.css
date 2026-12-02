@@ -20,6 +20,8 @@
   color: var(--winter-mist);
 }
 .winter-market-play { margin-block: 1.5rem; }
+.winter-market-stops h3 { margin: 1.1rem 0 .35rem; font-size: 1.1rem; color: var(--winter-gold); }
+.winter-market-stops p { margin: 0; max-width: 78ch; }
 .winter-market-play dt { margin-top: 1.1rem; font-weight: 700; color: var(--winter-gold); }
 .winter-market-play dd { margin: .35rem 0 0; max-width: 78ch; line-height: 1.55; }
 @media (max-width: 720px) {
