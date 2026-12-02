@@ -14,6 +14,7 @@ test('Christmas visitors find the spawn ride and the right-click target for each
     ['How do I start the green train at Parcel Railway?', /right-click the green train/i],
     ['How do I use Snowglass Skaters?', /right-click the ice exhibit to start the skating duet/i],
     ['What does Nutcracker Lookout do?', /right-click the red-coated sentry.*raise its staff/i],
+    ['Where am I safe from hostile mobs at the Christmas market?', /hostile mobs can’t harm players in Survival or Adventure on the public market paths/i],
   ]) {
     const result = await answerAskHynoe({ question, pagePath: '/start.html', chunks });
     assert.match(result.answer, instruction, question);
