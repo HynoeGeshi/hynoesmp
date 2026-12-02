@@ -1,5 +1,30 @@
 /*! Copyright © 2026 Hynoe. All rights reserved. See /COPYRIGHT.md. */
 /* Christmas 2026 shares the same layout, navigation and controls across the site. */
+.winter-market-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 4fr);
+  gap: clamp(1rem, 3vw, 3rem);
+  align-items: center;
+}
+.winter-market-map { margin: 0; }
+.winter-market-map a { display: block; }
+.winter-market-map img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--winter-line);
+}
+.winter-market-map figcaption {
+  margin-top: .5rem;
+  font-size: .875rem;
+  color: var(--winter-mist);
+}
+.winter-market-play { margin-block: 1.5rem; }
+.winter-market-play dt { margin-top: 1.1rem; font-weight: 700; color: var(--winter-gold); }
+.winter-market-play dd { margin: .35rem 0 0; max-width: 78ch; line-height: 1.55; }
+@media (max-width: 720px) {
+  .winter-market-feature { grid-template-columns: minmax(0, 1fr); }
+}
 :root {
   --winter-night: #0b191b;
   --winter-pine: #152a27;

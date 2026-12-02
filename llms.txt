@@ -53,6 +53,7 @@ Reward audit (October 8, 2026): Campaign mission cash and stage rewards are sepa
 Website audit (October 8): All 18 HTML pages reviewed; 470 local references and 13 external links checked. Genesis normal/ominous trials require at least one copper/iron armor piece respectively. Time unlock estimates assume 20 TPS. Published client release v1.0.1 targets Minecraft 26.2 and Fabric Loader 0.19.3 with 158 bundled client mod files; matching shared versions is not a full login test. Minecraft Chat is public and relays website posts to Discord and Minecraft; clearing browser data does not delete connected copies. Outpost has 36 crew cards, its first cave has 5 rooms, and the 15% synergy requires three active crew of the same faction.
 
 ## December 2026 Christmas calendar
+The Winter Market is in the Overworld near X -2296, Z -2968. Use /season → Market guide → Find the tree for directions, play the carol bells, brew Fireside Cocoa, try the snowball toss, and watch for Santa's sleigh at dusk. https://hynoesmp.com/start.html#winter-market
 Use /season for 30 Christmas doors opening December 1–30, 2026, on Eastern time. December 31 is the catch-up day. Claims close at midnight Eastern on January 1, 2027. Six stamps in a chapter unlock its keepsake. https://hynoesmp.com/start.html#christmas-calendar
 
 ## Fall and Thanksgiving 2026 archive
