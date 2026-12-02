@@ -14,12 +14,25 @@ test('Enderium directions and donations are answered by the public help index', 
     ['Where is the Enderium Observatory plinth?', ['X −2260, Y 74, Z −3015']],
     ['How do I walk from the Christmas market tree to the Enderium Observatory?', ['turn left up the long, lit staircase', 'lake on your right']],
     ['Which way do I take to the Observatory plinth from Base?', ['broad west entrance', 'turn left up the long, lit staircase']],
+    ['What does Guide me there do?', ['private teal lights']],
+    ['Am I protected from mob attacks during Christmas on the Observatory path?', ['protected from mob attacks during Christmas']],
     ['How do I unlock full Enderium armor?', ['End gateway', 'X 96, Y 75, Z 0']],
     ['Where is the End gateway for Enderium armor?', ['X 96, Y 75, Z 0']],
   ]) {
     const result = await answerAskHynoe({ question, pagePath: '/progression.html', chunks });
     for (const fact of facts) assert.ok(result.answer.includes(fact), question);
     assert.ok(result.sources.some(({ url }) => url === '/progression.html'), question);
+  }
+});
+
+test('Harvest boots explain the active Enderium mastery rule and independent Worldbreaker effects', async () => {
+  const { chunks } = await buildHelpIndex({ rootDir });
+  for (const question of ['Do Harvest Trailrunner Boots give Enderium set effects?',
+    'Do I need Enderium mastery to use Worldbreaker with Harvest Trailrunner Boots?']) {
+    const result = await answerAskHynoe({ question, pagePath: '/start.html', chunks });
+    assert.match(result.answer, /once you have full Enderium armor power/);
+    assert.match(result.answer, /Worldbreaker set effects work independently of Enderium mastery/);
+    assert.ok(result.sources.some(({ url }) => url === '/start.html'));
   }
 });
 
